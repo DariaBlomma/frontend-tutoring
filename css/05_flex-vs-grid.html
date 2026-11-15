@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox vs Grid - Шпаргалка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid #e9ecef;
+        }
+
+        .section h2 {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid;
+            padding-bottom: 10px;
+        }
+
+        .flex-section h2 {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .grid-section h2 {
+            border-color: #764ba2;
+            color: #764ba2;
+        }
+
+        .property {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 4px solid;
+        }
+
+        .flex-section .property {
+            border-left-color: #667eea;
+        }
+
+        .grid-section .property {
+            border-left-color: #764ba2;
+        }
+
+        .property-name {
+            font-weight: bold;
+            color: #333;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 5px;
+        }
+
+        .property-desc {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .demo {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border: 2px dashed #dee2e6;
+        }
+
+        .demo-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #495057;
+            font-size: 1.1em;
+        }
+
+        /* === FLEX DEMO === */
+        .flex-demo {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(102, 126, 234, 0.08);
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .flex-demo::before {
+            content: "контейнер (flex, column)";
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-family: 'Courier New', monospace;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(102, 126, 234, 0.15);
+            border: 2px dashed #4c63d2;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .flex-row::before {
+            content: "строка (flex, row)";
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: #4c63d2;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7em;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* === GRID DEMO === */
+        .grid-demo {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 10px;
+            background: rgba(118, 75, 162, 0.08);
+            border: 2px dashed #764ba2;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .grid-demo::before {
+            content: "контейнер (grid, 3 колонки) — ВСЁ!";
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: #764ba2;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* === BOXES === */
+        .box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            flex: 1;
+            min-width: 50px;
+        }
+
+        /* === CODE BLOCKS === */
+        .code-block {
+            margin-top: 15px;
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            overflow-x: auto;
+        }
+
+        .code-block .tag {
+            color: #ff79c6;
+        }
+
+        .code-block .attr {
+            color: #50fa7b;
+        }
+
+        .code-block .comment {
+            color: #6272a4;
+            font-style: italic;
+        }
+
+        .key-differences {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .key-differences h2 {
+            color: #856404;
+            margin-bottom: 20px;
+        }
+
+        .key-differences ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .key-differences li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #856404;
+        }
+
+        .key-differences li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: #ffc107;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🎨 Flexbox vs Grid</h1>
+
+    <div class="comparison">
+        <!-- Flexbox Section -->
+        <div class="section flex-section">
+            <h2>Flexbox</h2>
+
+            <div class="property">
+                <div class="property-name">display: flex</div>
+                <div class="property-desc">Включает flex-контейнер</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">flex-direction</div>
+                <div class="property-desc">row | column | row-reverse | column-reverse</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">justify-content</div>
+                <div class="property-desc">Выравнивание по главной оси</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">align-items</div>
+                <div class="property-desc">Выравнивание по поперечной оси</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">flex-wrap</div>
+                <div class="property-desc">nowrap | wrap | wrap-reverse</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">gap</div>
+                <div class="property-desc">Расстояние между элементами</div>
+            </div>
+
+            <div class="demo">
+                <div class="demo-title">Пример: сетка 2×3 (много оберток 👇)</div>
+
+                <!-- Визуальный пример с вложенностью -->
+                <div class="flex-demo">
+                    <div class="flex-row">
+                        <div class="box">1</div>
+                        <div class="box">2</div>
+                        <div class="box">3</div>
+                    </div>
+                    <div class="flex-row">
+                        <div class="box">4</div>
+                        <div class="box">5</div>
+                        <div class="box">6</div>
+                    </div>
+                </div>
+
+                <!-- HTML-код -->
+                <div class="code-block">
+                    <span class="comment">&lt;!-- 1 контейнер + 2 строки + 6 элементов = 9 тегов --&gt;</span>
+                    <span class="tag">&lt;div</span> <span class="attr">class="container"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;div</span> <span class="attr">class="row"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;div&gt;</span>1<span class="tag">&lt;/div&gt;</span>
+                    <span class="tag">&lt;div&gt;</span>2<span class="tag">&lt;/div&gt;</span>
+                    <span class="tag">&lt;div&gt;</span>3<span class="tag">&lt;/div&gt;</span>
+                    <span class="tag">&lt;/div&gt;</span>
+                    <span class="tag">&lt;div</span> <span class="attr">class="row"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;div&gt;</span>4<span class="tag">&lt;/div&gt;</span>
+                    <span class="tag">&lt;div&gt;</span>5<span class="tag">&lt;/div&gt;</span>
+                    <span class="tag">&lt;div&gt;</span>6<span class="tag">&lt;/div&gt;</span>
+                    <span class="tag">&lt;/div&gt;</span>
+                    <span class="tag">&lt;/div&gt;</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid Section -->
+        <div class="section grid-section">
+            <h2>Grid</h2>
+
+            <div class="property">
+                <div class="property-name">display: grid</div>
+                <div class="property-desc">Включает grid-контейнер</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">grid-template-columns</div>
+                <div class="property-desc">Определяет колонки (1fr 2fr, repeat(3, 1fr))</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">grid-template-rows</div>
+                <div class="property-desc">Определяет строки</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">justify-items</div>
+                <div class="property-desc">Выравнивание по горизонтали</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">align-items</div>
+                <div class="property-desc">Выравнивание по вертикали</div>
+            </div>
+
+            <div class="property">
+                <div class="property-name">gap</div>
+                <div class="property-desc">Расстояние между ячейками</div>
+            </div>
+
+            <div class="demo">
+                <div class="demo-title">Пример: та же сетка 2×3 (один родитель ✨)</div>
+
+                <!-- Визуальный пример без вложенности -->
+                <div class="grid-demo">
+                    <div class="box">1</div>
+                    <div class="box">2</div>
+                    <div class="box">3</div>
+                    <div class="box">4</div>
+                    <div class="box">5</div>
+                    <div class="box">6</div>
+                </div>
+
+                <!-- HTML-код -->
+                <div class="code-block">
+                    <span class="comment">&lt;!-- 1 контейнер + 6 элементов = 7 тегов --&gt;</span>
+                    <span class="tag">&lt;div</span> <span class="attr">class="grid"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;div&gt;</span>1<span class="tag">&lt;/div&gt;</span>
+                    <span class="tag">&lt;div&gt;</span>2<span class="tag">&lt;/div&gt;</span>
+                    <span class="tag">&lt;div&gt;</span>3<span class="tag">&lt;/div&gt;</span>
+                    <span class="tag">&lt;div&gt;</span>4<span class="tag">&lt;/div&gt;</span>
+                    <span class="tag">&lt;div&gt;</span>5<span class="tag">&lt;/div&gt;</span>
+                    <span class="tag">&lt;div&gt;</span>6<span class="tag">&lt;/div&gt;</span>
+                    <span class="tag">&lt;/div&gt;</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="key-differences">
+        <h2>🔑 Ключевые различия</h2>
+        <ul>
+            <li><strong>Flexbox</strong> — одномерная раскладка (строка ИЛИ колонка)</li>
+            <li><strong>Grid</strong> — двумерная раскладка (строки И колонки одновременно)</li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>
