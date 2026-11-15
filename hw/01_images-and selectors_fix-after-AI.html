@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Задание: Почини макет после ИИ</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; max-width: 900px; margin: 40px auto; padding: 20px; background: #FDF6F0; color: #4A4A4A; line-height: 1.7; }
+        h1 { color: #5C4033; border-bottom: 3px solid #C4956A; padding-bottom: 10px; }
+        h2 { color: #7B9E87; margin-top: 30px; }
+        .task-box { background: #FFF; border-left: 4px solid #E8A87C; padding: 20px; margin: 20px 0; border-radius: 8px; }
+        .section-block { background: #FFF; border: 1px solid #EDE4DB; padding: 20px; margin: 15px 0; border-radius: 8px; }
+        .section-block h3 { color: #5C4033; margin-bottom: 10px; }
+        .tip { background: #F0F7F2; border: 1px solid #D5E8DC; padding: 12px 16px; border-radius: 6px; margin: 10px 0; }
+        .tip::before { content: '💡 '; font-weight: bold; }
+        code { background: #F0E6DC; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        .checklist { list-style: none; padding: 0; }
+        .checklist li { padding: 8px 0 8px 30px; position: relative; }
+        .checklist li::before { content: '☐'; position: absolute; left: 0; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+
+<h1>🎯 Задание: Почини макет после ИИ</h1>
+
+<p>Ты попросил ИИ сверстать лендинг кофейни <strong>Soul Brew</strong>. Модель выдала рабочий черновик, но результат далёк от идеала: визуальные косяки, странные стили, дубли и переусложнённые селекторы.</p>
+
+<p>Твоя задача — <strong>разобраться в коде, сравнить с референсным макетом и довести всё до ума</strong>.</p>
+
+<div class="task-box">
+    <h2>📁 Файлы проекта</h2>
+    <ul>
+        <li><code>markup-for-fixing.html</code> — вёрстка (структура правильная, но есть нюансы)</li>
+        <li><code>styles-for-fixing.css</code> — стили (есть конфликты, дубли и странные решения)</li>
+        <li>Папка <code>assets</code> — все картинки и SVG уже лежат там</li>
+    </ul>
+</div>
+
+<h2>🎨 Как должно выглядеть и работать</h2>
+
+<div class="section-block">
+    <h3>Шапка сайта</h3>
+    <ul>
+        <li>Логотип, иконка поиска и иконка пользователя — одного размера и выровнены по одной линии</li>
+        <li>Все иконки в шапке — в цветовой гамме сайта (кофейные тона), не чёрные</li>
+        <li>При наведении на иконки поиска и пользователя они должны менять цвет (hover-эффект)</li>
+    </ul>
+</div>
+
+<div class="section-block">
+    <h3>Hero-секция</h3>
+    <ul>
+        <li>Фоновое изображение заполняет весь блок целиком, без пустых полей по краям</li>
+        <li>Картинка отцентрирована, ключевая часть видна</li>
+    </ul>
+</div>
+
+<div class="section-block">
+    <h3>Карточки напитков</h3>
+    <ul>
+        <li>Все карточки в одном ряду — одинаковой высоты</li>
+        <li>Фотографии напитков заполняют верхнюю часть карточки полностью, без белых/серых полос по краям</li>
+        <li>Углы фотографий скруглены в тон самой карточки, ничего не торчит</li>
+        <li>Маленькие иконки-бейджи (листик, колосок) рядом с ценой — чёткие, не крошечные точки</li>
+        <li>Бейджи окрашены в цвета, соответствующие смыслу (зелёный — веган, коричневый — злаки)</li>
+    </ul>
+</div>
+
+<div class="section-block">
+    <h3>Секция "Our Story"</h3>
+    <ul>
+        <li>Фоновый паттерн (кофейные мотивы) повторяется по всей секции, а не висит одиночным островком в центре</li>
+        <li>Иконки рядом с текстом (часы, локация, бобы) — одного размера и в цветовой гамме сайта</li>
+    </ul>
+</div>
+
+<div class="section-block">
+    <h3>Галерея "Our Space"</h3>
+    <ul>
+        <li>Все фотографии — одинаковой высоты, сетка ровная</li>
+        <li>Фотографии заполняют свои ячейки полностью, без пустых полей</li>
+        <li>У каждой фотографии есть осмысленное описание (<code>alt</code>) — не пустая строка и не отсутствие атрибута</li>
+        <li>Ленивая загрузка (<code>loading="lazy"</code>) реально работает: первые 2-3 картинки грузятся сразу, остальные — по мере скролла. Проверить можно в DevTools → Network → Slow 3G</li>
+    </ul>
+</div>
+
+<div class="section-block">
+    <h3>Футер</h3>
+    <ul>
+        <li>Иконки соцсетей — одного размера, в цветовой гамме сайта</li>
+        <li>При наведении иконки должны менять цвет (hover-эффект)</li>
+    </ul>
+</div>
+
+<h2>🧹 Качество кода</h2>
+
+<p>Помимо визуальных правок, приведи код в порядок:</p>
+
+<ul class="checklist">
+    <li>В CSS нет <code>!important</code> (кроме действительно обоснованных случаев)</li>
+    <li>Селекторы имеют разумную специфичность — без лишних вложенностей вроде <code>div.container section.gallery div.gallery-grid img</code></li>
+    <li>Нет дублирующих правил (одно и то же свойство задано в нескольких местах)</li>
+    <li>Нет мёртвых селекторов (правил, которые ни к чему не применяются)</li>
+    <li>Одинаковые элементы стилизуются одинаково, без хаотичных исключений</li>
+</ul>
+
+<h2>🛠 Подсказки по инструментам</h2>
+
+<div class="tip">
+    Открой DevTools (F12) → вкладка <strong>Elements</strong> → выбери элемент → смотри справа панель <strong>Styles</strong>. Зачёркнутые свойства = их перезаписали более специфичные селекторы. Это твой главный ориентир при поиске конфликтов.
+</div>
+
+<div class="tip">
+    Для проверки lazy loading: DevTools → <strong>Network</strong> → выбери <strong>Slow 3G</strong> → поставь галочку <strong>Disable cache</strong> → обнови страницу → скролль вниз. Картинки должны появляться в списке загрузки по мере прокрутки, а не все сразу.
+</div>
+
+<div class="tip">
+    Для проверки SVG: открой любой <code>.svg</code> файл из <code>assets/</code> прямо в браузере (перетащи файл в окно). Если иконка выглядит нормально — файл ок. Если пусто или обрезано — проблема в самом SVG.
+</div>
+
+<h2>🎯 Критерии успеха</h2>
+<ul>
+    <li>Визуально макет совпадает с описанием выше</li>
+    <li>Все интерактивные элементы (hover на иконках) работают</li>
+    <li>Lazy loading работает (проверено в DevTools)</li>
+    <li>В CSS нет <code>!important</code> и избыточной специфичности</li>
+    <li>Код читается как написанный человеком, а не сгенерированный наспех</li>
+</ul>
+
+<p style="margin-top: 40px; text-align: center; color: #A89888;">
+    Удачи! Если застрянешь — открой шпаргалку по img/svg/background.
+</p>
+
+<img src="../assets/SoulBrewCafe.jpg" alt="reference_photo" style="max-width: 100%;"/>
+
+</body>
+</html>
