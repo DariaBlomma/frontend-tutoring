@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS: Блочная модель и box-sizing</title>
+    <style>
+        :root {
+            --bg-primary: #fafafa;
+            --bg-secondary: #f0f4f8;
+            --bg-accent: #e8f4f8;
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --border-color: #e2e8f0;
+            --accent-color: #7c9cb4;
+            --accent-light: #b8d4e3;
+            --code-bg: #f7fafc;
+            --layer-margin: #fbd38d;
+            --layer-border: #fc8181;
+            --layer-padding: #68d391;
+            --layer-content: #63b3ed;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 32px;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-light);
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-top: 20px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 24px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        th {
+            background: var(--bg-accent);
+            color: var(--text-primary);
+            font-weight: 600;
+            text-align: left;
+            padding: 12px 16px;
+            font-size: 14px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        code {
+            background: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        pre {
+            background: var(--code-bg);
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 16px 0;
+            border: 1px solid var(--border-color);
+        }
+
+        pre code {
+            background: transparent;
+            border: none;
+            padding: 0;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .example-box {
+            background: var(--bg-secondary);
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .highlight {
+            background: var(--accent-light);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        /* Визуализация блочной модели */
+        .box-model-demo {
+            display: flex;
+            justify-content: center;
+            margin: 24px 0;
+        }
+
+        .box-margin {
+            background: var(--layer-margin);
+            padding: 24px;
+            border-radius: 8px;
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .box-margin::before {
+            content: 'margin';
+            position: absolute;
+            top: 6px;
+            left: 10px;
+            font-size: 11px;
+            color: #744210;
+            font-weight: 600;
+        }
+
+        .box-border {
+            background: var(--layer-border);
+            padding: 16px;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .box-border::before {
+            content: 'border';
+            position: absolute;
+            top: 4px;
+            left: 8px;
+            font-size: 11px;
+            color: #742a2a;
+            font-weight: 600;
+        }
+
+        .box-padding {
+            background: var(--layer-padding);
+            padding: 20px;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .box-padding::before {
+            content: 'padding';
+            position: absolute;
+            top: 4px;
+            left: 8px;
+            font-size: 11px;
+            color: #22543d;
+            font-weight: 600;
+        }
+
+        .box-content {
+            background: var(--layer-content);
+            padding: 24px;
+            border-radius: 4px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 16px;
+            font-size: 13px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+        }
+
+        /* Сравнение content-box и border-box */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .comparison-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .comparison-card h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-card .result {
+            margin-top: 12px;
+            padding: 10px;
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .comparison-card .result strong {
+            color: var(--text-primary);
+        }
+
+        .comparison-card.bad .result {
+            background: #fff5f5;
+            border-left: 3px solid var(--layer-border);
+        }
+
+        .comparison-card.good .result {
+            background: #f0fff4;
+            border-left: 3px solid var(--layer-padding);
+        }
+
+        .footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-placeholder {
+            width: 120px;
+            height: 40px;
+            background: var(--bg-secondary);
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        @media print {
+            body {
+                padding: 20px;
+                background: white;
+            }
+
+            .footer {
+                margin-top: 40px;
+            }
+
+            table {
+                box-shadow: none;
+                border: 1px solid var(--border-color);
+            }
+
+            tr:hover {
+                background: transparent;
+            }
+
+            .box-model-demo {
+                page-break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<h1>CSS: Блочная модель и box-sizing</h1>
+<p class="subtitle">Как браузер считает размеры элементов и почему это важно</p>
+
+<h2>1. Четыре слоя элемента</h2>
+<p>Каждый HTML-элемент — это прямоугольник из четырёх вложенных слоёв:</p>
+
+<div class="box-model-demo">
+    <div class="box-margin">
+        <div class="box-border">
+            <div class="box-padding">
+                <div class="box-content">content</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="legend">
+    <div class="legend-item">
+        <div class="legend-color" style="background: var(--layer-margin);"></div>
+        <span><strong>Margin</strong> — внешний отступ</span>
+    </div>
+    <div class="legend-item">
+        <div class="legend-color" style="background: var(--layer-border);"></div>
+        <span><strong>Border</strong> — рамка</span>
+    </div>
+    <div class="legend-item">
+        <div class="legend-color" style="background: var(--layer-padding);"></div>
+        <span><strong>Padding</strong> — внутренний отступ</span>
+    </div>
+    <div class="legend-item">
+        <div class="legend-color" style="background: var(--layer-content);"></div>
+        <span><strong>Content</strong> — содержимое</span>
+    </div>
+</div>
+
+<h3>Краткое описание слоёв</h3>
+<table>
+    <thead>
+    <tr>
+        <th>Слой</th>
+        <th>Свойства</th>
+        <th>Особенности</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td><strong>Content</strong></td>
+        <td><code>width</code>, <code>height</code></td>
+        <td>Текст, изображение, вложенные элементы</td>
+    </tr>
+    <tr>
+        <td><strong>Padding</strong></td>
+        <td><code>padding</code>, <code>padding-top</code> и т.д.</td>
+        <td>Прозрачный, но наследует фон элемента. Увеличивает кликабельную область</td>
+    </tr>
+    <tr>
+        <td><strong>Border</strong></td>
+        <td><code>border</code>, <code>border-width</code>, <code>border-radius</code></td>
+        <td>Имеет толщину, стиль и цвет. Входит в расчёт размера</td>
+    </tr>
+    <tr>
+        <td><strong>Margin</strong></td>
+        <td><code>margin</code>, <code>margin-top</code> и т.д.</td>
+        <td>Всегда прозрачный. Отделяет элемент от соседей. Может быть отрицательным</td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>2. Проблема: как считается размер</h2>
+<p>Свойство <code>box-sizing</code> определяет, что именно задают <code>width</code> и <code>height</code>.</p>
+
+<div class="comparison">
+    <div class="comparison-card bad">
+        <h4>content-box (по умолчанию)</h4>
+        <p style="font-size: 13px;"><code>width</code> и <code>height</code> задают <strong>только контент</strong>. Padding и border добавляются сверху.</p>
+        <pre style="margin: 12px 0;"><code>width: 200px;
+padding: 20px;
+border: 2px solid;</code></pre>
+        <div class="result">
+            <strong>Итоговая ширина:</strong><br>
+            200 + 20 + 20 + 2 + 2 = <strong>244px</strong>
+        </div>
+    </div>
+
+    <div class="comparison-card good">
+        <h4>border-box (стандарт)</h4>
+        <p style="font-size: 13px;"><code>width</code> и <code>height</code> включают <strong>всё</strong>: контент, padding и border.</p>
+        <pre style="margin: 12px 0;"><code>width: 200px;
+padding: 20px;
+border: 2px solid;
+box-sizing: border-box;</code></pre>
+        <div class="result">
+            <strong>Итоговая ширина:</strong><br>
+            Ровно <strong>200px</strong> (padding и border «съедаются» изнутри)
+        </div>
+    </div>
+</div>
+
+<div class="example-box">
+    <strong>Почему это важно:</strong> с <code>content-box</code> элемент «раздувается» и ломает сетку. С <code>border-box</code> вёрстка предсказуема — задал 200px, получил 200px.
+</div>
+
+<h2>3. Глобальный сброс</h2>
+<p>В начале каждого CSS-файла пишут:</p>
+<pre><code>* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}</code></pre>
+<p>Это переключает всю модель на <code>border-box</code> и убирает дефолтные отступы браузера.</p>
+
+<h2>4. Когда border-box критичен</h2>
+<table>
+    <thead>
+    <tr>
+        <th>Ситуация</th>
+        <th>Без border-box</th>
+        <th>С border-box</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td><code>width: 33.33%</code> + padding</td>
+        <td>Сетка ломается, появляется скролл</td>
+        <td>Три колонки ровно по трети</td>
+    </tr>
+    <tr>
+        <td><code>flex-basis: 250px</code> + padding</td>
+        <td>Сайдбар = 282px, расчёты едут</td>
+        <td>Сайдбар = ровно 250px</td>
+    </tr>
+    <tr>
+        <td>Grid <code>1fr</code> + padding</td>
+        <td>Колонки неравные, auto-fit считает криво</td>
+        <td>Колонки идеально равны</td>
+    </tr>
+    <tr>
+        <td><code>calc(100% - 300px)</code></td>
+        <td>Нужны костыли-поправки</td>
+        <td>Формула работает как задумано</td>
+    </tr>
+    <tr>
+        <td><code>width: 100%</code> у кнопок</td>
+        <td>Вылезание за контейнер</td>
+        <td>Кнопка = ширина родителя</td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>5. Margin vs Padding: когда что использовать</h2>
+<table>
+    <thead>
+    <tr>
+        <th>Свойство</th>
+        <th>Где применять</th>
+        <th>Пример</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td><strong>Padding</strong></td>
+        <td>«Воздух» внутри элемента</td>
+        <td>Отступ текста внутри кнопки, карточки, блока</td>
+    </tr>
+    <tr>
+        <td><strong>Margin</strong></td>
+        <td>Отступ между независимыми блоками</td>
+        <td>Расстояние между двумя карточками товаров</td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="example-box">
+    <strong>Правило:</strong> padding увеличивает кликабельную область кнопки/ссылки. Margin — нет.
+</div>
+
+<h2>6. Схлопывание вертикальных марджинов</h2>
+<p>Если у верхнего блока <code>margin-bottom: 30px</code>, а у нижнего <code>margin-top: 20px</code>, итоговый отступ будет не 50px, а <strong>30px</strong> (максимальное значение).</p>
+
+<ul>
+    <li>Работает <strong>только по вертикали</strong></li>
+    <li>Только для соседних блочных элементов</li>
+    <li>Горизонтальные марджины всегда складываются</li>
+    <li>Не работает, если между блоками есть padding, border или пустой контент</li>
+</ul>
+
+<h2>7. Отрицательные марджины</h2>
+<p>Позволяют «втягивать» элемент в соседа, не вырывая его из потока.</p>
+
+<ul>
+    <li>Элемент с отрицательным margin перекрывает соседа, если он в DOM <strong>ниже</strong> (позже)</li>
+    <li>Во флексе уменьшает размер элемента в расчётах, освобождая место для соседей с <code>flex-grow</code></li>
+    <li>Может вызвать горизонтальный скролл, если элемент вылезает за пределы родителя</li>
+    <li>Требует проверки на мобильных экранах</li>
+</ul>
+
+<div class="footer">
+    <div></div>
+    <div class="logo-placeholder">
+        Логотип
+    </div>
+</div>
+</body>
+</html>
